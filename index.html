@@ -460,7 +460,7 @@
         <h2 class="sec-title serif">七科复习 · 知识点、模型归类、题型归类与复习课程</h2>
         <p class="sec-lede">每科分四块：模型归类解决「这道题在考什么」，题型归类解决「这类题在卷子上长什么样、分值多少」，复习课程是按三轮排好的知识点模块，题型地图把每个知识点会出的题型列全。题目下面新增知识点板块：每话题一条核心知识，顶部点话题名直接跳过去。难题模型都带识别特征、解题步骤和一道验算过的例题。</p>
         <div class="subj-tabs" id="reviewTabs"></div>
-        <button class="btn" id="reviewGoBtn" style="width:100%;margin-bottom:14px" onclick="goPracticeSubj(reviewSubj)">刷数学题（143 道）→</button>
+        <button class="btn" id="reviewGoBtn" style="width:100%;margin-bottom:14px" onclick="goPracticeSubj(reviewSubj)">刷数学题（154 道）→</button>
         <div id="reviewExtra"></div>
         <div class="card" id="kpCard" style="margin-bottom:14px">
           <h3 style="margin:0 0 6px;font-size:17px">知识点</h3>
@@ -508,13 +508,25 @@
         <div class="subj-tabs" id="practiceTabs"></div>
         <div class="subj-tabs" id="diffTabs"></div>
         <div style="margin:0 0 14px"><button class="btn" id="diffExamBtn">按难度组一套卷</button> <span id="diffExamMsg" style="font-size:14px;color:var(--ink2)"></span></div>
+        <!-- v28 薄弱专练按钮（start） -->
+        <div style="margin:0 0 14px"><button class="btn" id="weakExamBtn">一键薄弱专练</button> <span id="weakExamMsg" style="font-size:14px;color:var(--ink2)"></span></div>
+        <!-- v28 薄弱专练按钮（end） -->
         <div class="scorebar">
           <span>已答 <b id="statDone">0</b> 题</span>
           <span>答对 <b id="statRight">0</b> 题</span>
           <span>正确率 <b id="statRate">—</b></span>
           <span>错题本 <b id="statWrong">0</b> 题</span>
         </div>
+        <!-- v28 学情分析卡片（start） -->
+        <div class="card" id="analyticsCard" style="margin-bottom:14px">
+          <h3 style="margin:0 0 6px;font-size:17px">学情分析</h3>
+          <div id="analyticsBody"><p style="margin:0;color:var(--ink2)">正在生成学情报告……</p></div>
+        </div>
+        <!-- v28 学情分析卡片（end） -->
         <p class="lab-note" id="pathTip" style="margin:0 0 14px"></p>
+        <!-- v28 薄弱专练卷首（start） -->
+        <div id="weakPaperHead" class="card hidden" style="margin-bottom:14px"></div>
+        <!-- v28 薄弱专练卷首（end） -->
         <div id="questionList"></div>
 
         <h3 class="sub-title">错题本</h3>
@@ -732,7 +744,7 @@
         <p class="sec-lede">用日语参加高考外语考试的同学看这里：知识点归类、题型归类、核心词汇（两批）、核心语法（47 条）、作文句型、听力场景短语、模拟练习、答题技巧与易错点，全套都在这一页。词汇和语法均按订正版收录，已去重、已删错误条目。</p>
         <div class="card" style="margin-bottom:16px">
           <h4 style="margin:0 0 6px">动手练一练 · 日语已并入七科复习</h4>
-          <p style="margin:0 0 10px;color:var(--ink2);font-size:14.5px">106 道日语模拟题（单选 60、完形 16、阅读 25、写作审题 5）已收录进刷题页，和数学题一样点选项作答、即时判对错、看解析；假名拼写练习在「七科复习」的日语科目里，用本页 150 个核心词汇出题。</p>
+          <p style="margin:0 0 10px;color:var(--ink2);font-size:14.5px">115 道日语模拟题（单选 68、完形 16、阅读 26、写作审题 5）已收录进刷题页，和数学题一样点选项作答、即时判对错、看解析；假名拼写练习在「七科复习」的日语科目里，用本页 150 个核心词汇出题。</p>
           <p style="margin:0;display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn" onclick="goPracticeSubj('jpn')">去刷日语题 →</button>
             <button class="btn ghost" onclick="setReviewSubj('jpn');showTab('review');setTimeout(function(){var e=document.getElementById('kanaCard');if(e)e.scrollIntoView({behavior:'smooth'});},80)">假名拼写练习 →</button>
@@ -1084,16 +1096,16 @@
         <div class="card" style="border-color:var(--amber);background:var(--amber-bg);margin-bottom:16px"><p style="margin:0;font-weight:700">提醒：各省政策不同，具体以本省教育考试院当年公布的正式文件为准。</p><p style="margin:6px 0 0;color:var(--ink2);font-size:14.5px">本页以安徽省为参考框架讲解，并附江苏、浙江、广东、山东概况；报考前务必核对本省当年实施办法、招生章程与工作日程表。</p></div>
 
         <h3 class="sub-title">刷题 · 分类招生模拟练习（可作答）</h3>
-        <p class="sec-lede" style="margin-bottom:12px">共 121 道模拟练习，全部和刷题页一样可以点选项作答：选完立即判对错、显示解析。文化素质测试 57 道（语文 16、数学 20、英语 19、逻辑推理 1、常识 1），职业适应性测试 64 道（逻辑推理 23、生活常识 21、职业认知 19、职业适应性 1）。</p>
+        <p class="sec-lede" style="margin-bottom:12px">共 130 道模拟练习，全部和刷题页一样可以点选项作答：选完立即判对错、显示解析。文化素质测试 63 道（语文 17、数学 21、英语 20、逻辑推理 2、常识 1、历史常识 1、地理常识 1），职业适应性测试 67 道（逻辑推理 23、生活常识 22、职业认知 20、职业适应性 1、职业道德 1）。</p>
         <div class="scorebar">
           <span>已答 <b id="flDone">0</b> 题</span>
           <span>答对 <b id="flRight">0</b> 题</span>
           <span>正确率 <b id="flRate">—</b></span>
         </div>
-        <p class="lab-note" id="flDiffCounts" style="margin:0 0 4px">难度分布：★ 61 · ★★ 46 · ★★★ 8 · ★★★★ 1 · ★★★★★ 5（点刷题页的难度筛选可同步过滤本区题目）</p>
-        <h4 style="margin:18px 0 6px;font-size:16.5px">文化素质测试（57 道）</h4>
+        <p class="lab-note" id="flDiffCounts" style="margin:0 0 4px">难度分布：★ 70 · ★★ 46 · ★★★ 8 · ★★★★ 1 · ★★★★★ 5（点刷题页的难度筛选可同步过滤本区题目）</p>
+        <h4 style="margin:18px 0 6px;font-size:16.5px">文化素质测试（63 道）</h4>
         <div id="flWhList"></div>
-        <h4 style="margin:22px 0 6px;font-size:16.5px">职业适应性测试（64 道）</h4>
+        <h4 style="margin:22px 0 6px;font-size:16.5px">职业适应性测试（67 道）</h4>
         <div id="flZyList"></div>
         <div class="card" id="kpFlCard" style="margin-top:14px">
           <h3 style="margin:0 0 6px;font-size:17px">知识点</h3>
@@ -4387,7 +4399,79 @@ var QUESTIONS = [
 { s: "eng", mock: true, q: "Choose the best option to fill in the blank:\nThe project ______ by the end of next month, so we can start the new one in June.", o: ["completes", "is completed", "will have been completed", "will be completing"], a: 2, d: 3, e: "by the end of next month 表示将来某时之前完成，需用将来完成时被动语态。" },
 { s: "jpn", mock: true, q: "私は毎朝、ジョギングを（　）ことにしています。", o: ["する", "して", "した", "しない"], a: 0, d: 1, e: "「動詞辞書形＋ことにしている」表示主观决定的习惯。故选A。" },
 { s: "jpn", mock: true, q: "どんなに（　）、途中で諦めてはいけません。", o: ["大変なら", "大変でも", "大変だから", "大変なのに"], a: 1, d: 2, e: "「どんなに＋形容词/动词て形＋も/でも」表示“无论怎样……也……”，与后文否定呼应。故选B。" },
-{ s: "jpn", mock: true, q: "次の文章を読んで、質問に答えなさい。「日本人は昔から四季の変化を大切にしてきました。特に春に咲く桜の花は、多くの人に愛されています。」文章の内容と合っているものはどれですか。", o: ["日本人は夏が一番好きだ。", "桜の花は秋に咲く。", "日本人は昔から四季の変化を大切にしている。", "桜の花はあまり人気がない。"], a: 2, d: 1, e: "原文明确提到“日本人は昔から四季の変化を大切にしてきました”，与选项C含义一致。故选C。" }
+{ s: "jpn", mock: true, q: "次の文章を読んで、質問に答えなさい。「日本人は昔から四季の変化を大切にしてきました。特に春に咲く桜の花は、多くの人に愛されています。」文章の内容と合っているものはどれですか。", o: ["日本人は夏が一番好きだ。", "桜の花は秋に咲く。", "日本人は昔から四季の変化を大切にしている。", "桜の花はあまり人気がない。"], a: 2, d: 1, e: "原文明确提到“日本人は昔から四季の変化を大切にしてきました”，与选项C含义一致。故选C。" },
+/* ---- 2026-11-28 每日更新 23 道（模拟练习，数学 4、物理 4、化学 3、生物 3、语文 3、英语 3、日语 3） ---- */
+{ s: "math", mock: true, q: "已知一个长方体，长为8 cm，宽为5 cm，高为3 cm，则该长方体的体积为多少？", o: ["120 cm³", "115 cm³", "130 cm³", "100 cm³"], a: 0, d: 1, e: "体积=长×宽×高=8×5×3=120 cm³。" },
+{ s: "math", mock: true, q: "一个三棱柱，底面是等边三角形，边长6 cm，高为10 cm，求该三棱柱的体积（保留整数）？", o: ["140 cm³", "150 cm³", "156 cm³", "165 cm³"], a: 2, d: 2, e: "底面积=√3/4·6²=9√3≈15.59，体积=底面积×高≈15.59×10≈155.9≈156 cm³。" },
+{ s: "math", mock: true, q: "已知平面π的方程为2x‑y+z‑4=0，直线l的参数方程为x=1+t，y=2‑2t，z=3+t。判断直线l与平面π的关系。", o: ["平行且不在平面上", "垂直", "与平面相交且垂直", "与平面相交于一点"], a: 3, d: 3, e: "方向向量(1,-2,1)与法向量(2,-1,1)的点积为5≠0，方向向量与法向量不平行；直线上的点(1,2,3)代入平面方程得-1≠0，直线不在平面上，故直线与平面相交于一点。" },
+{ s: "math", mock: true, q: "半径为7 cm的球的表面积是多少？(取π≈3.14)", o: ["600 cm²", "615 cm²", "630 cm²", "650 cm²"], a: 1, d: 1, e: "表面积=4πr²=4×3.14×7²≈4×3.14×49≈615 cm²。" },
+{ s: "chem", mock: true, q: "下列各组元素中，原子半径依次减小的是", o: ["Li、Na、K", "P、S、Cl", "Na、Mg、K", "O、S、Se"], a: 1, d: 2, e: "同周期从左到右原子半径逐渐减小，故 P、S、Cl 依次减小；A、D 均为同主族自上而下半径增大，C 组中 K 半径最大不符合。" },
+{ s: "chem", mock: true, q: "下列微粒中，核外电子排布与氩原子相同的是", o: ["Na⁺", "F⁻", "S", "Cl⁻"], a: 3, d: 1, e: "Cl 原子有 17 个电子，得 1 个电子后 Cl⁻ 共 18 个电子，与 Ar 相同；Na⁺、F⁻ 均为 10 电子（与 Ne 相同），S 原子为 16 电子。" },
+{ s: "chem", mock: true, q: "下列物质中只含非极性共价键的是", o: ["N₂", "NaOH", "NaCl", "H₂O"], a: 0, d: 1, e: "N₂ 中两个同种 N 原子间只形成非极性共价键；NaOH、NaCl 含离子键，H₂O 只含极性共价键。" },
+{ s: "bio", mock: true, q: "下列关于细胞器的叙述，正确的是", o: ["核糖体具有双层膜结构，是合成蛋白质的场所", "中心体普遍存在于高等植物细胞中", "溶酶体内含多种水解酶，能分解衰老的细胞器", "液泡主要存在于动物细胞中"], a: 2, d: 2, e: "溶酶体是含多种水解酶的单膜细胞器，可分解衰老的细胞器和吞入的病毒病菌。核糖体无膜结构，中心体存在于动物和低等植物细胞，液泡主要见于植物细胞。" },
+{ s: "bio", mock: true, q: "下列关于物质跨膜运输的叙述，正确的是", o: ["自由扩散需要载体蛋白协助", "主动运输是物质顺浓度梯度进行的运输", "葡萄糖进入红细胞的方式是主动运输", "主动运输需要载体蛋白并消耗细胞内的能量"], a: 3, d: 2, e: "主动运输逆浓度梯度进行，需要载体协助并消耗能量；自由扩散不需载体，葡萄糖进入红细胞是协助扩散。" },
+{ s: "bio", mock: true, q: "将紫色洋葱鳞片叶外表皮细胞置于0.3 g/mL蔗糖溶液中，一段时间后细胞发生的变化是", o: ["细胞吸水膨胀，液泡变大", "细胞渗透失水，发生质壁分离", "细胞液浓度逐渐降低", "液泡颜色逐渐变浅"], a: 1, d: 1, e: "蔗糖溶液浓度高于细胞液浓度，细胞渗透失水发生质壁分离；失水后液泡缩小、颜色变深，细胞液浓度升高。" },
+{ s: "phys", mock: true, q: "一质点做简谐振动，振动方程为 x = A cos(ωt + φ)。已知 t=0 时，质点位于 x = A/2 处，且向正方向运动，则初相 φ 为（取值范围 [0, 2π））", o: ["π/3", "5π/3", "2π/3", "4π/3"], a: 1, d: 3, e: "t=0 时 x=A/2 得 cosφ=1/2，φ=π/3 或 5π/3；v=-Aω sinφ>0（向正方向）得 sinφ<0，故 φ=5π/3。" },
+{ s: "phys", mock: true, q: "长度 L=1.2m 的绳子两端固定，横波波速 v=60m/s。绳子以第 5 次谐波振动，相邻两波节间的距离为", o: ["0.12m", "0.48m", "0.60m", "0.24m"], a: 3, d: 2, e: "第 5 次谐波长 λ=2L/5=0.48m，相邻波节距 = λ/2 = 0.24m。" },
+{ s: "phys", mock: true, q: "1mol 理想气体在 300K 下等温膨胀，体积从 V1 膨胀至 V2=2V1。气体做功约为（R=8.31 J/(mol·K)）", o: ["1.73 kJ", "2.49 kJ", "3.45 kJ", "1.25 kJ"], a: 0, d: 2, e: "等温膨胀做功 W=nRT ln(V2/V1)=1×8.31×300×ln2≈1728 J≈1.73 kJ。" },
+{ s: "phys", mock: true, q: "卡诺发动机在高温热源 T1=600K、低温热源 T2=300K 间工作，每循环从高温热源吸收热量 1000J，向低温热源放出的热量为", o: ["1000J", "750J", "500J", "250J"], a: 2, d: 2, e: "卡诺效率 η=1-T2/T1=0.5，做功 W=ηQ1=500J，放热 Q2=Q1-W=500J。" },
+{ s: "chin", mock: true, q: "将下列句子排序最恰当的一项是：\n①这不仅是因为阅读能拓宽视野，更因为阅读能滋养心灵。\n②在这个碎片化阅读盛行的时代，我们更应当坚持深度阅读。\n③阅读，是一个人低成本的贵族生活方式。\n④只有沉下心来，与经典对话，才能在喧嚣中守住内心的宁静。", o: ["③①④②", "③①②④", "②③①④", "①③②④"], a: 1, d: 2, e: "③定义阅读，①递进阐述阅读价值，②转折指出当下语境下的必要性，④总结升华提出具体做法，逻辑顺畅。" },
+{ s: "chin", mock: true, q: "请将以下段落压缩为一句不超过45字的新闻导语：\n10月30日，神舟十九号载人飞船发射任务在酒泉卫星发射中心圆满完成发射。飞船搭载蔡旭哲、宋令东、王浩泽三名航天员，预计在轨驻留6个月。这是中国空间站应用与发展阶段的第4次载人飞行任务，标志着我国载人航天工程又迈出坚实一步。", o: ["神舟十九号发射成功，三名航天员将驻留空间站半年，标志着载人航天工程新进展。", "10月30日，神舟十九号在酒泉发射中心发射成功，蔡旭哲等三名航天员进驻空间站执行任务。", "神舟十九号载人飞船发射圆满成功，三名航天员将在轨驻留6个月，我国载人航天工程再谱新篇。", "中国空间站迎来第4批航天员，神舟十九号发射成功，三名航天员将在轨工作生活半年。"], a: 2, d: 3, e: "C项要素齐全（事件、人员、时长、意义），语言规范简练，符合新闻导语‘主导语+躯干’结构，且字数达标。" },
+{ s: "chin", mock: true, q: "阅读黄庭坚《登快阁》颔联“落木千山天远大，澄江一道月分明”，下列赏析最恰当的一项是：", o: ["描绘了深秋江景旷远清澈之意境；“分明”既写出了江月倒影清晰，又暗合诗人眼明心亮、胸怀坦荡的境界。", "描绘了深秋江景萧瑟凄清之意境；“分明”写出了江水清澈见底、月影倒映清晰的景象。", "描绘了深秋江景寂静幽深之意境；“分明”强调了月光穿透薄雾、照亮江面的明亮程度。", "描绘了深秋江景开阔壮阔之意境；“分明”写出了月光如水、江面平静清澈的景象。"], a: 0, d: 2, e: "颔联由动及静，由远及近，构建旷远清澈意境；“分明”双关，实写月影清晰，虚写诗人心境澄明。" },
+{ s: "eng", mock: true, q: "The new policy aims to ______ the gap between urban and rural education by allocating more resources to remote areas.", o: ["widen", "ignore", "maintain", "bridge"], a: 3, d: 1, e: "bridge the gap 是固定搭配，意为“填补差距”，符合分配资源缩小差距的语境。" },
+{ s: "eng", mock: true, q: "Some students stay up late to finish homework, thinking it shows diligence. ______ Actually, lack of sleep impairs memory and concentration, making study less effective the next day.", o: ["Thus, time management is crucial for academic success.", "In fact, this habit does more harm than good.", "For instance, many top students go to bed early.", "Therefore, schools should reduce homework load."], a: 1, d: 2, e: "上文提及熬夜做作业自以为勤奋，B项“事实上这弊大于利”作出评判，下文用Actually引出具体危害论证，逻辑紧凑。" },
+{ s: "eng", mock: true, q: "The museum ______ (build) next year will display artifacts from the Tang Dynasty.", o: ["to be built", "being built", "built", "having been built"], a: 0, d: 2, e: "museum 与 build 为被动关系，且时间状语 next year 表示将来，故用不定式被动式 to be built 作后置定语。" },
+{ s: "jpn", mock: true, q: "先生、昨日おっしゃっていた本を（　）。", o: ["読みました", "拝読しました", "お読みになりました", "ご覧になりました"], a: 1, d: 2, e: "向老师汇报自己阅读了老师推荐的书，需使用自谦语“拝読しました”。" },
+{ s: "jpn", mock: true, q: "友達（　）約束した時間より10分早く到着した。", o: ["と", "に", "を", "で"], a: 0, d: 1, e: "表示“与……约定”用助词“と”（〜と約束する）。" },
+{ s: "jpn", mock: true, q: "明日、10時に貴社へ（　）と思います。", o: ["いらっしゃいたい", "参られたい", "来られたい", "お伺いしたい"], a: 3, d: 2, e: "句意为“打算明天10点拜访贵公司”。向对方表达自己去拜访的行为，需使用自谦语「お伺いする」，故选D。A、C为尊敬语，B语病。" },
+/* ---- 2026-11-29 每日更新 22 道（模拟练习，数学 3、物理 4、化学 3、生物 3、语文 3、英语 3、日语 3） ---- */
+{ s: "math", mock: true, q: "已知函数 f(x)=x^3-3x+2，求 f 的增区间。", o: ["(-∞,-1)∪(1,∞)", "(-1,1)", "(-∞,1)", "全体实数"], a: 0, d: 1, e: "f'(x)=3(x-1)(x+1)，正号在 x<-1 和 x>1，故递增于 (-∞,-1)∪(1,∞)。" },
+{ s: "math", mock: true, q: "设 g(x)=ln x - x^2 + 4x（x>0），求 g 的局部最大值点的横坐标。", o: ["1-√6/2", "√6", "2", "1+√6/2"], a: 3, d: 2, e: "g'(x)=1/x-2x+4=0 得 2x^2-4x-1=0，正根为 x=1+√6/2，且 g''<0 为最大值点。" },
+{ s: "math", mock: true, q: "一个袋子里有 4 个红球、5 个蓝球、6 个绿球，随机不放回抽取 3 球，求恰好抽到 2 个红球的概率。", o: ["22/455", "33/455", "66/455", "12/455"], a: 2, d: 2, e: "选取 2 红球 C(4,2)=6，1 非红 C(11,1)=11，概率为 6·11/ C(15,3)=66/455。" },
+{ s: "chem", mock: true, q: "下列离子在规定溶液中能大量共存的一组是", o: ["中性溶液中：K⁺、Na⁺、Cl⁻、NO₃⁻", "强酸性溶液中：Ba²⁺、Sr²⁺、CO₃²⁻、SO₄²⁻", "强碱性溶液中：NH₄⁺、Mg²⁺、Cl⁻、NO₃⁻", "高浓度H⁺溶液中：Fe²⁺、Mn²⁺、Cl⁻、S²⁻"], a: 0, d: 1, e: "中性溶液中K⁺、Na⁺、Cl⁻、NO₃⁻无反应；B中CO₃²⁻遇H⁺生成气体，C中NH₄⁺遇OH⁻生成NH₃·H₂O，D中S²⁻遇H⁺生成H₂S气体。" },
+{ s: "chem", mock: true, q: "室温下，若c(Na₂CO₃) = c(CH₃COONa) = 0.1 mol/L，下列判断正确的是", o: ["两溶液pH相等", "Na₂CO₃溶液pH大于CH₃COONa溶液pH", "Na₂CO₃溶液中水解度小于CH₃COONa", "CH₃COONa溶液中c(OH⁻)大于Na₂CO₃溶液"], a: 1, d: 2, e: "CO₃²⁻的Kb₁(2.1×10⁻⁴)远大于CH₃COO⁻的Kb(5.6×10⁻¹⁰)，同浓度下Na₂CO₃水解程度更大，溶液碱性更强，pH更高。" },
+{ s: "chem", mock: true, q: "实验室分离液态混合物苯和酚，操作正确且分离彻底的方案是", o: ["直接蒸馏分离", "加水振荡分液", "加浓H₂SO₄振荡分液", "加NaOH溶液振荡分液，再向水层通入CO₂"], a: 3, d: 2, e: "酚能与NaOH反应生成水溶性苯酚钠进入水层，苯不溶于水且不反应留在有机层，分液后向水层通CO₂使酚析出，实现分离。" },
+{ s: "bio", mock: true, q: "豌豆高茎（D）对矮茎（d）为显性，基因型为 Dd 的植株与矮茎植株（dd）杂交，后代中高茎植株所占的比例是", o: ["3/4", "1/4", "1/2", "2/3"], a: 2, d: 1, e: "Dd×dd 为测交，后代 Dd:dd=1:1，Dd 表现为高茎，故高茎植株占 1/2。" },
+{ s: "bio", mock: true, q: "黄色圆粒豌豆（YyRr，两对基因位于非同源染色体上）自交，后代中表现型与亲本不同的个体所占比例是", o: ["3/16", "7/16", "9/16", "1/16"], a: 1, d: 2, e: "自交后代分离比为黄圆：黄皱：绿圆：绿皱=9:3:3:1，与亲本黄圆不同的是 3+3+1=7，即 7/16。" },
+{ s: "bio", mock: true, q: "人处于寒冷环境中维持体温相对恒定时，体内分泌量明显增加的一组激素是", o: ["胰岛素、甲状腺激素", "只有甲状腺激素", "胰岛素、肾上腺素", "甲状腺激素、肾上腺素"], a: 3, d: 1, e: "寒冷刺激经神经—体液调节使甲状腺激素和肾上腺素分泌增多，促进代谢产热；胰岛素与血糖调节相关，与产热无关。" },
+{ s: "phys", mock: true, q: "质量为 m=2kg 的小块置于水平台面上，块与台面动摩擦因数 μ=0.2。水平向右拉力 F=10N 作用于小块上，g 取 10m/s²。此时小块的加速度大小为？", o: ["3m/s²", "4m/s²", "5m/s²", "6m/s²"], a: 0, d: 1, e: "滑动摩擦力 f=μmg=0.2×2×10=4N，合外力 F-f=10-4=6N，由牛二定律 a=(F-f)/m=6/2=3m/s²。" },
+{ s: "phys", mock: true, q: "质量为 m=1kg 的小球以速度 v₀=6m/s 沿光滑水平面运动，恰好与静止的质量为 M=2kg 的木块正碰并粘连在一起。碰后瞬间木块受到的水平冲量大小为？", o: ["2N·s", "4N·s", "6N·s", "8N·s"], a: 1, d: 2, e: "动量守恒得碰后共同速度 v'=mv₀/(m+M)=2m/s，木块动量变化即冲量 I=Mv'=2×2=4N·s。" },
+{ s: "phys", mock: true, q: "某电路中，定值电阻 R₁=10Ω 与滑动变阻器 R₂ 串联接在电压恒为 U=12V 的电源两端。当 R₂ 的阻值从 0 调节到 20Ω 时，R₂ 上的电功率 P₂ 变化规律为？", o: ["单调增大", "单调减小", "先增大后减小", "先减小后增大"], a: 2, d: 2, e: "P₂=I²R₂=U²R₂/(R₁+R₂)²，对 R₂ 求导可知在 R₂=R₁=10Ω 时取最大值，故 R₂ 从 0 调到 20Ω 时 P₂ 先增大后减小。" },
+{ s: "phys", mock: true, q: "一长方形线圈绕通过其 ab 边的水平轴在竖直向下的匀强磁场 B=0.5T 中以 ω=10rad/s 旋转。线圈 ab 边长 L=0.4m，线圈宽度 d=0.2m，电阻 R=1Ω。线圈平面与磁场方向夹角随时间变化。线圈中感应电流的最大值为？", o: ["0.1A", "0.2A", "0.3A", "0.4A"], a: 3, d: 2, e: "磁通量 Φ=BS cosωt，S=Ld=0.08m²，感应电动势最大值 E_m=BSω=0.5×0.08×10=0.4V，最大电流 I_m=E_m/R=0.4/1=0.4A。" },
+{ s: "chin", mock: true, q: "文言实词：在“本立而道生”中，“道”的意思是（ ）", o: ["道路", "方法", "说话", "规律"], a: 3, d: 1, e: "“道”在此指事物发展的内在规律，即“道生”意为“道理由此产生”。" },
+{ s: "chin", mock: true, q: "古诗鉴赏：阅读《静夜思》“床前明月光，疑是地上霜。举头望明月，低头思故乡。”下列关于表达手法的说法，正确的是（ ）", o: ["借景抒情，动静结合", "直接抒情，直抒胸臆", "以悲写乐，反衬手法", "运用夸张，想象奇特"], a: 0, d: 1, e: "诗中通过月光、霜、举头、低头等动静意象，借景抒发思乡之情。" },
+{ s: "chin", mock: true, q: "成语运用：面对困难，我们要________，坚持不懈，才能取得成功。", o: ["半途而废", "锲而不舍", "得过且过", "浮光掠影"], a: 1, d: 1, e: "“锲而不舍”比喻有毅力、坚持不懈，符合语境。" },
+{ s: "eng", mock: true, q: "Reading comprehension: The Amazon rainforest produces about 20% of the world's oxygen. However, deforestation has accelerated in recent years, threatening biodiversity and climate regulation. Scientists warn that if the current rate continues, the forest could reach a tipping point within decades. According to the passage, what is the main consequence of continued deforestation in the Amazon?", o: ["Increased oxygen production", "Expansion of agricultural land", "The forest may reach a tipping point", "Immediate extinction of all species"], a: 2, d: 1, e: "The passage explicitly states that continued deforestation could cause the forest to reach a tipping point." },
+{ s: "eng", mock: true, q: "Reading comprehension: A recent longitudinal study tracked 2,000 adults for ten years and found that participants who consistently slept eight hours per night performed significantly better on memory and attention tests than those with irregular sleep patterns. What does the study suggest about sleep duration?", o: ["Less than 5 hours is optimal", "7-9 hours improves memory", "Napping replaces night sleep", "Consistent 8-hour sleep benefits cognitive function"], a: 3, d: 1, e: "The study highlights that consistent eight‑hour sleep leads to better cognitive performance." },
+{ s: "eng", mock: true, q: "Grammar: If she ______ harder last semester, she would have passed the exam.", o: ["studies", "had studied", "studied", "will study"], a: 1, d: 1, e: "Third conditional requires past perfect in the if‑clause." },
+{ s: "jpn", mock: true, q: "「毎日日本語を（　　）ために、ラジオを聞いています。」", o: ["勉強した", "勉強し", "勉強する", "勉強しよう"], a: 2, d: 1, e: "“动词基本形 + ために”表示“为了……”。故选 C。" },
+{ s: "jpn", mock: true, q: "「田中さんは明日、図書館へ行って本を借りる予定です。でも、雨が降ったら家で読書をします。」田中さんは明日、雨が降ったらどうしますか。", o: ["図書館へ行く", "友達の家へ行く", "本を借りに行く", "家で本を読む"], a: 3, d: 1, e: "文中明确说明“雨が降ったら家で読書をします”（如果下雨就在家看书），故选 D。" },
+{ s: "jpn", mock: true, q: "「その信じられないニュースを聞いて、思わず（　　）を疑いました。」", o: ["耳", "目", "口", "手"], a: 0, d: 1, e: "「耳を疑う」是日语固定惯用表达，意为“不敢相信自己的耳朵”。故选 A。" },
+/* ---- 2026-11-30 每日更新 24 道（模拟练习，数学 4、物理 4、化学 3、生物 3、语文 4、英语 3、日语 3） ---- */
+{ s: "math", mock: true, q: "已知全集U={1,2,3,4,5,6,7,8}，集合A={1,2,3,4}，集合B={3,4,5,6}。求 (A∪B)∩A' 的元素个数。", o: ["2", "3", "4", "5"], a: 0, d: 1, e: "A'为U\\A={5,6,7,8}，A∪B={1,2,3,4,5,6}，交集为{5,6}，故元素个数为2。" },
+{ s: "math", mock: true, q: "计算复数 (1+2i)(3-i) 的结果。", o: ["5+3i", "5+5i", "4+4i", "6+5i"], a: 1, d: 1, e: "展开得 3 - i + 6i -2i^2 = 5 + 5i。" },
+{ s: "math", mock: true, q: "已知向量 u=(3,4)，v=(-2,5)。求 u·v 的值。", o: ["-2", "8", "14", "20"], a: 2, d: 1, e: "点积 =3*(-2)+4*5 = -6+20 =14。" },
+{ s: "math", mock: true, q: "对于任意实数 x，以下哪个不等式一定成立？", o: ["x^2 ≤ x", "x^2 - 1 ≥ 0", "x^2 + 2x + 1 ≤ 0", "|x| ≥ x"], a: 3, d: 1, e: "|x|≥x 对所有实数均成立，其他选项不一定。" },
+{ s: "chem", mock: true, q: "设NA为阿伏伽德罗常数的值，下列说法正确的是", o: ["标准状况下，22.4 L H₂含有的分子数为NA", "常温常压下，22.4 L N₂含有的分子数为NA", "1 L 0.1 mol/L NaCl溶液中含有的离子总数为0.1NA", "0.5 mol H₂O中含有的分子数为NA"], a: 0, d: 1, e: "标准状况下22.4 L气体恰为1 mol，H₂分子数为NA；B未处于标准状况，C中离子总数应为0.2NA，D中0.5 mol H₂O含分子数应为0.5NA。" },
+{ s: "chem", mock: true, q: "常温下AgCl的Ksp=1.8×10⁻¹⁰，AgCl(s)⇌Ag⁺(aq)+Cl⁻(aq)。下列说法正确的是", o: ["向AgCl饱和溶液中加入少量AgCl固体，c(Ag⁺)增大", "向AgCl饱和溶液中滴加少量AgNO₃溶液，析出沉淀后c(Ag⁺)·c(Cl⁻)仍等于Ksp", "升高温度Ksp增大，说明AgCl的溶解是放热过程", "向AgCl饱和溶液中加入少量NaCl固体，Ksp减小"], a: 1, d: 2, e: "加AgNO₃使离子积Q>Ksp析出沉淀，平衡重新建立后c(Ag⁺)·c(Cl⁻)仍等于Ksp；A项加AgCl固体不改变饱和浓度；C项升温Ksp增大说明溶解吸热；D项Ksp只与温度有关。故选B。" },
+{ s: "chem", mock: true, q: "下列关于铝及其化合物的说法正确的是", o: ["Al₂O₃是碱性氧化物", "铝与NaOH溶液反应时氧化剂是NaOH", "铝比铁活泼，故铝制品比铁制品更易被腐蚀", "Al(OH)₃既能溶于盐酸又能溶于NaOH溶液，是两性氢氧化物"], a: 3, d: 1, e: "Al(OH)₃与盐酸反应生成AlCl₃、与NaOH反应生成NaAlO₂，具有两性，D正确；Al₂O₃是两性氧化物，Al与NaOH溶液反应中氧化剂是水，铝表面因致密氧化膜反而更耐腐蚀，A、B、C均错。" },
+{ s: "bio", mock: true, q: "人体皮肤生发层细胞（染色体数2n=46）进行有丝分裂，处于分裂后期时，细胞内染色单体数和核DNA分子数分别为", o: ["46和92", "0和92", "92和92", "46和46"], a: 1, d: 1, e: "后期着丝点分裂，姐妹染色单体分开成为两条染色体，染色单体数为0；核DNA在间期已复制加倍为92个，后期仍为92。" },
+{ s: "bio", mock: true, q: "下列关于植物激素及其作用的叙述，正确的是", o: ["植物激素作为信息分子，直接参与细胞内的代谢过程", "乙烯促进果实的发育，脱落酸促进果实的成熟", "赤霉素能解除种子休眠，促进种子萌发", "细胞分裂素的主要作用是促进茎的伸长生长"], a: 2, d: 1, e: "赤霉素可打破休眠、促进萌发；植物激素只起调节作用，不直接参与代谢；乙烯促进成熟、脱落酸促进衰老脱落，促进茎伸长的是赤霉素。" },
+{ s: "bio", mock: true, q: "某食物链为草→兔→狐，若狐同化的能量为10 kJ，该食物链中相邻营养级间能量传递效率最高为20%，则草固定的能量至少为", o: ["1000 kJ", "500 kJ", "100 kJ", "250 kJ"], a: 3, d: 1, e: "按最高传递效率20%计算，兔同化能量至少为10÷20%=50 kJ，草固定的能量至少为50÷20%=250 kJ。" },
+{ s: "phys", mock: true, q: "某人造卫星绕地球做匀速圆周运动，轨道半径为地球半径R的4倍（R=6.4×10⁶m），地表重力加速度g=9.8m/s²，求该卫星的轨道速度。", o: ["3.96km/s", "4.43km/s", "5.60km/s", "7.91km/s"], a: 0, d: 2, e: "轨道速度v=√(GM/r)=√(gR²/4R)=√(gR/4)=√(9.8×6.4×10⁶/4)≈3960m/s=3.96km/s。" },
+{ s: "phys", mock: true, q: "质量m=2kg的物体在水平面上受水平推力F=20N作用从静止开始运动，运动过程中受恒定阻力f=4N，经过位移s=5m时，物体的动能为多少？", o: ["60J", "80J", "100J", "120J"], a: 1, d: 1, e: "由动能定理，W_net=ΔEk，(F-f)s=Ek，(20-4)×5=80J。" },
+{ s: "phys", mock: true, q: "真空中有一点电荷 Q=8×10⁻⁸C，求距该点电荷 r=0.2m 处的电场强度大小。（静电力常量 k=9.0×10⁹N·m²/C²）", o: ["9.0×10³N/C", "1.2×10⁴N/C", "1.8×10⁴N/C", "3.6×10⁴N/C"], a: 2, d: 2, e: "由点电荷场强公式 E=kQ/r²=9.0×10⁹×8×10⁻⁸/0.2²=1.8×10⁴N/C。" },
+{ s: "phys", mock: true, q: "光从水中（折射率n₁=4/3）射入空气（n₂=1），入射角为60°，求折射角。", o: ["30°", "35°", "40°", "无折射光（全反射）"], a: 3, d: 2, e: "临界角θc=arcsin(n₂/n₁)=arcsin(3/4)≈48.6°，入射角60°>θc，发生全反射，无折射光。" },
+{ s: "chin", mock: true, q: "阅读以下文字，回答问题：\n人工智能的飞速发展，让“效率”成为这个时代的核心关键词。算法精准推送我们想看的内容，导航规划最优路径，代码自动生成标准化文本。然而，在极致效率的背后，人类特有的“低效”时刻——发呆、漫步、无目的阅读、甚至犯错与返工——正被系统性抹除。正是这些看似无用的间隙，孕育了灵感的火种，容纳了情感的厚度，守护了人的主体性。如果连“浪费时间”的权利都被算法收割，人就真正沦为数据的附庸。\n这段文字主要表达了作者什么观点？", o: ["过度追求效率会剥夺人的主体性与精神生长空间", "人工智能技术发展违背了人类社会进步的规律", "算法推荐机制应被彻底废除以找回人性", "低效生活方式在现代社会已完全失去存在价值"], a: 0, d: 2, e: "文中指出效率至上导致“低效时刻”被抹除，而这些时刻孕育灵感、容纳情感、守护主体性，故作者核心观点是过度追求效率有害人性。" },
+{ s: "chin", mock: true, q: "补全名句：杜甫《春望》中，“________，恨别鸟惊心。”", o: ["感时花溅石", "感时花溅泪", "感时花溅雨", "感时花溅尘"], a: 1, d: 1, e: "原句为“感时花溅泪，恨别鸟惊心”，表达忧国忧民之情。" },
+{ s: "chin", mock: true, q: "下列各句中，带引号词语使用不恰当的一项是", o: ["他“胸有成竹”地走进考场，信心满满。", "这部电影情节“跌宕起伏”，深受观众喜爱。", "面对质疑，他“理直气壮”地承认了错误。", "老张做事“雷厉风行”，很快就完成了任务。"], a: 2, d: 2, e: "“理直气壮”指理由充分、说话有气势，与“承认错误”的语境矛盾；其余三项使用恰当。" },
+{ s: "chin", mock: true, q: "下面句子运用的修辞手法是：\n“大海，你不语，仿佛一个谦虚的巨人，只把博大的胸怀，留给蓝天。”", o: ["夸张", "拟人", "排比", "设问"], a: 1, d: 2, e: "句中将“大海”当作人，赋予其“不语”、“谦虚”、“胸怀”等人的动作和品质，运用的是拟人手法；句中没有夸张、排比或设问。故选 B。" },
+{ s: "eng", mock: true, q: "Only after the fire ________ how much damage had been caused.", o: ["they realized", "they did realize", "had they realized", "did they realize"], a: 3, d: 2, e: "Only + 状语从句位于句首时，主句用部分倒装语序，且时态为过去时，故用 did they realize。" },
+{ s: "eng", mock: true, q: "The two sisters look so much alike that I can hardly ________ one from the other.", o: ["separate", "distinguish", "divide", "identify"], a: 1, d: 1, e: "“distinguish...from...”是固定搭配，意为“把……和……区分开”；identify表示“认出”，不与from连用。故选B。" },
+{ s: "eng", mock: true, q: "— Would you mind if I opened the window? It's a bit stuffy in here.\n— ________", o: ["Of course not. Go ahead.", "Yes, please do.", "Yes, I don't mind.", "You'd better not."], a: 0, d: 2, e: "Would you mind if... 询问对方是否介意，回答 Not at all / Go ahead 表示不介意、请便。选项中 A 项 Of course not. Go ahead. 符合语法习惯与礼貌回应；C 项 'Yes, I don't mind.' 自相矛盾（Yes 表示介意，又说不介意），B 项同样前后矛盾。" },
+{ s: "jpn", mock: true, q: "いくら練習しても、________うまくなりません。", o: ["なかなか", "たしか", "かならず", "とても"], a: 0, d: 2, e: "「なかなか」后接否定形式，表示“无论如何也（做不到）”；とても不能用于否定句，たしか・かならず也不与否定搭配。故选 A。" },
+{ s: "jpn", mock: true, q: "宿題が分からなくて、友達に宿題を________。", o: ["手伝ってあげました", "手伝ってくれました", "手伝ってもらいました", "手伝いました"], a: 2, d: 2, e: "“宿題が分からなくて”说明是自己需要帮助，应用“友達に～てもらう”；あげました是自己帮别人，与语境相反；くれました不与“に”连用；手伝いました缺少授受关系。故选C。" },
+{ s: "jpn", mock: true, q: "このボタンを________、電気がつきます。", o: ["押せ", "押し", "押す", "押すと"], a: 3, d: 1, e: "「动词基本形＋と」表示前项动作必然引发后项结果的确定条件句。" }
 ];
 
 /* ================= Tabs ================= */
@@ -4425,7 +4509,7 @@ b.setAttribute("aria-pressed", "false");
 b.addEventListener("click", function () { setReviewSubj(k);});
 reviewTabs.appendChild(b); reviewBtns[k] = b;
 });
-var REVIEW_QCOUNT = { math: 143, phys: 124, chem: 272, bio: 253, chin: 97, eng: 275, jpn: 111 };
+var REVIEW_QCOUNT = { math: 154, phys: 136, chem: 281, bio: 262, chin: 107, eng: 284, jpn: 120 };
 var CHAPTER_ORDER = {
   "math": [
     "第1章 集合与常用逻辑用语",
@@ -4600,11 +4684,11 @@ var pBtns = {};
 /* ---- Difficulty filter: 1-5 stars (★基础/★★巩固/★★★提高/★★★★拔高/★★★★★压轴) ---- */
 var diffFilter = 0; // 0 = all difficulties
 var DIFF_NAMES = ["", "★基础", "★★巩固", "★★★提高", "★★★★拔高", "★★★★★压轴"];
-var DIFF_COUNTS = [0, 348, 496, 314, 82, 35]; // QUESTIONS counts per star
+var DIFF_COUNTS = [0, 382, 528, 317, 82, 35]; // QUESTIONS counts per star
 var DIFF_EXAM_SET = null; // null = use default EXAM_SET
 var diffTabs = document.getElementById("diffTabs");
 var dBtns = {};
-[[0, "全部难度"], [1, "★基础(348)"], [2, "★★巩固(496)"], [3, "★★★提高(314)"], [4, "★★★★拔高(82)"], [5, "★★★★★压轴(35)"]].forEach(function (pair) {
+[[0, "全部难度"], [1, "★基础(382)"], [2, "★★巩固(528)"], [3, "★★★提高(317)"], [4, "★★★★拔高(82)"], [5, "★★★★★压轴(35)"]].forEach(function (pair) {
   var b = document.createElement("button");
   b.className = "chip-btn"; b.textContent = pair[1];
   b.setAttribute("aria-pressed", pair[0] === 0 ? "true" : "false");
@@ -4616,7 +4700,7 @@ var dBtns = {};
   });
   diffTabs.appendChild(b); dBtns[pair[0]] = b;
 });
-function curExamSet() { return DIFF_EXAM_SET || EXAM_SET; }
+function curExamSet() { return WEAK_EXAM_SET || DIFF_EXAM_SET || EXAM_SET; }
 function buildDiffExamSet() {
   if (diffFilter === 0) { DIFF_EXAM_SET = null; return EXAM_SET; }
   var seed = daySeed(), per = {}, out = [], pool = [];
@@ -4650,6 +4734,7 @@ function updateDiffExamBtn() {
   msg.textContent = n === 0 ? "这个难度暂无题目。" : "当前难度共 " + n + " 道题，组卷抽 20 道（每科最多 4 道）。";
 }
 document.getElementById("diffExamBtn").addEventListener("click", function () {
+  WEAK_EXAM_SET = null; WEAK_PLAN = null;
   buildDiffExamSet();
   setMode("exam", true);
   document.getElementById("diffExamMsg").textContent = "已按" + (diffFilter === 0 ? "全部难度" : DIFF_NAMES[diffFilter]) + "组卷：共 " + curExamSet().length + " 道，30 分钟倒计时。";
@@ -4776,6 +4861,7 @@ function buildCard(q, i, ctx) {
       } else if (ctx === "wrong") {
         var ok = judgeOf(q, oi);
         wrongAttempt[i] = { sel: oi, judged: true, correct: ok };
+        recordAttempt("q", i, ok);
         if (ok) {
           answered[i] = true; picked[i] = oi;
           var wi = wrongIdx.indexOf(i); if (wi > -1) wrongIdx.splice(wi, 1);
@@ -4784,6 +4870,7 @@ function buildCard(q, i, ctx) {
       } else {
         var right = judgeOf(q, oi);
         answered[i] = right; picked[i] = oi;
+        recordAttempt("q", i, right);
         if (!right && wrongIdx.indexOf(i) === -1) wrongIdx.push(i);
         refreshCard(); updateStats(); renderWrongBook();
       }
@@ -4801,12 +4888,14 @@ function buildCard(q, i, ctx) {
       var ok = judgeOf(q, cur);
       if (ctx === "wrong") {
         wrongAttempt[i] = { sel: cur.slice(), judged: true, correct: ok };
+        recordAttempt("q", i, ok);
         if (ok) {
           answered[i] = true; picked[i] = cur.slice();
           var wi = wrongIdx.indexOf(i); if (wi > -1) wrongIdx.splice(wi, 1);
         }
       } else {
         answered[i] = ok; picked[i] = cur.slice();
+        recordAttempt("q", i, ok);
         if (!ok && wrongIdx.indexOf(i) === -1) wrongIdx.push(i);
       }
       refreshCard(); updateStats(); renderWrongBook();
@@ -4856,6 +4945,275 @@ function updateStats() {
   }
 }
 
+/* ================= v28 学情分析 + 薄弱点定向组卷（start） ================= */
+/* 口径（基线实测）：题目没有知识点/章节归属字段，所以掌握率按“科目 + 难度星级”算；分类招生按 g+cat 算；另加“反复错的题”榜。
+薄弱专练卷只出七科题（练习页模考只渲染 QUESTIONS）。样本少于 5 次的单元不给掌握率，只提示“练得还少”。 */
+var ANALYTICS_KEY = "gsx_analytics_v1";
+var ANALYTICS_MAX_LOG = 2000;
+var ANALYTICS_MIN_N = 5;
+var WEAK_EXAM_SET = null;
+var WEAK_PLAN = null;
+var WEAK_ROUND = 0;
+function analyticsLoad() {
+try {
+var raw = localStorage.getItem(ANALYTICS_KEY);
+if (!raw) return { v: 1, log: [] };
+var d = JSON.parse(raw);
+if (!d || !Array.isArray(d.log)) return { v: 1, log: [] };
+return d;
+} catch (e) { return { v: 1, log: [] }; }
+}
+function analyticsSave(data) {
+try { localStorage.setItem(ANALYTICS_KEY, JSON.stringify(data)); return true; } catch (e) { return false; }
+}
+function recordAttempt(kind, idx, ok) {
+var q = kind === "fl" ? FL_QUESTIONS[idx] : QUESTIONS[idx];
+if (!q) return;
+var data = analyticsLoad();
+var unit = kind === "fl" ? ("fl:" + q.g + ":" + q.cat) : q.s;
+data.log.push({ k: kind, i: idx, u: unit, d: q.d || 0, ok: ok ? 1 : 0, t: Date.now() });
+if (data.log.length > ANALYTICS_MAX_LOG) data.log = data.log.slice(data.log.length - ANALYTICS_MAX_LOG);
+analyticsSave(data);
+renderAnalytics();
+}
+function unitLabel(u) {
+if (u.indexOf("fl:") === 0) {
+var parts = u.split(":");
+return parts[2] + "（" + (parts[1] === "wh" ? "文化素质" : "职业适应性") + "）";
+}
+return SUBJECTS[u] ? SUBJECTS[u].name : u;
+}
+function computeAnalytics(log, now) {
+var total = log.length, right = 0;
+var byUnit = {}, byStar = {}, wrongCount = {}, daily = {};
+log.forEach(function (r) {
+if (r.ok) right++;
+var u = byUnit[r.u] || (byUnit[r.u] = { n: 0, c: 0 });
+u.n++; if (r.ok) u.c++;
+if (r.d >= 1 && r.d <= 5) { var s = byStar[r.d] || (byStar[r.d] = { n: 0, c: 0 }); s.n++; if (r.ok) s.c++; }
+var key = r.k + ":" + r.i;
+var wc = wrongCount[key] || (wrongCount[key] = { k: r.k, i: r.i, wrong: 0, total: 0 });
+wc.total++; if (!r.ok) wc.wrong++;
+var day = new Date(r.t);
+var dk = day.getFullYear() + "-" + (day.getMonth() + 1) + "-" + day.getDate();
+var dd = daily[dk] || (daily[dk] = { n: 0, c: 0 });
+dd.n++; if (r.ok) dd.c++;
+});
+var units = Object.keys(byUnit).map(function (u) {
+var x = byUnit[u];
+return { u: u, label: unitLabel(u), n: x.n, c: x.c, rate: x.n ? x.c / x.n : 0, known: x.n >= ANALYTICS_MIN_N };
+});
+var knownWeak = units.filter(function (x) { return x.known; }).sort(function (a, b) { return a.rate - b.rate || b.n - a.n; });
+var repeatWrong = Object.keys(wrongCount).map(function (k) { return wrongCount[k]; })
+.filter(function (x) { return x.wrong >= 2; })
+.sort(function (a, b) { return b.wrong - a.wrong || b.total - a.total; });
+var days = [];
+for (var d = 6; d >= 0; d--) {
+var dt = new Date(now - d * 86400000);
+var dk2 = dt.getFullYear() + "-" + (dt.getMonth() + 1) + "-" + dt.getDate();
+var dd2 = daily[dk2] || { n: 0, c: 0 };
+days.push({ label: (dt.getMonth() + 1) + "-" + dt.getDate(), n: dd2.n, c: dd2.c, rate: dd2.n ? dd2.c / dd2.n : null });
+}
+return { total: total, right: right, rate: total ? right / total : null, units: units, weakest5: knownWeak.slice(0, 5), repeatWrong: repeatWrong, byStar: byStar, days: days };
+}
+function weakDiffFor(rate, known) {
+if (!known) return [1, 2];
+if (rate < 0.2) return [1];
+if (rate < 0.6) return [2, 3];
+return [3, 4, 5];
+}
+function hashPick(seed, idx) { return ((idx * 2654435761) ^ seed) >>> 0; }
+function buildWeakExamSet(log, seed) {
+var a = computeAnalytics(log, Date.now());
+var attCount = {};
+log.forEach(function (r) { if (r.k === "q") attCount[r.i] = (attCount[r.i] || 0) + 1; });
+var subjUnits = {};
+a.units.forEach(function (x) { if (x.u.indexOf("fl:") !== 0) subjUnits[x.u] = x; });
+SUBJ_KEYS.forEach(function (k) { if (!subjUnits[k]) subjUnits[k] = { u: k, label: unitLabel(k), n: 0, c: 0, rate: 0, known: false }; });
+var known = SUBJ_KEYS.map(function (k) { return subjUnits[k]; }).filter(function (x) { return x.known; });
+known.sort(function (x, y) { return x.rate - y.rate || y.n - x.n; });
+var fresh = SUBJ_KEYS.map(function (k) { return subjUnits[k]; }).filter(function (x) { return !x.known; });
+fresh.sort(function (x, y) { return x.n - y.n; });
+var weakList = known.slice(0, 3);
+var midList = known.slice(3);
+var plan = [], out = [], used = {};
+function poolFor(unit) {
+var diffs = weakDiffFor(unit.rate, unit.known);
+var pool = [];
+QUESTIONS.forEach(function (q, i) {
+if (q.s !== unit.u || q.open) return;
+if (diffs.indexOf(q.d) < 0) return;
+pool.push(i);
+});
+pool.sort(function (x, y) {
+var ax = attCount[x] || 0, ay = attCount[y] || 0;
+if (ax !== ay) return ax - ay;
+return hashPick(seed, x) - hashPick(seed, y);
+});
+return pool;
+}
+function take(units, want, bucket, perUnitCap) {
+var got = 0;
+for (var u = 0; u < units.length && got < want; u++) {
+var pool = poolFor(units[u]);
+var c = 0;
+for (var p = 0; p < pool.length && got < want && c < perUnitCap; p++) {
+if (used[pool[p]]) continue;
+used[pool[p]] = 1; out.push(pool[p]); got++; c++;
+}
+if (c) plan.push({ unit: units[u].u, label: units[u].label, rate: units[u].rate, n: units[u].n, known: units[u].known, diffs: weakDiffFor(units[u].rate, units[u].known), count: c, bucket: bucket });
+}
+return got;
+}
+/* 每科上限：弱桶每科最多 4 道（否则 12 道会全被最弱的一科占满，卷首写的“数学25%、英语50%重点出卷”就落空了）；中桶每科最多 3 道，新桶每科 1 道。 */
+var w = take(weakList, 12, "weak", 4);
+var m = take(midList, 5, "mid", 3);
+var f = take(fresh, 3, "fresh", 1);
+var total = w + m + f;
+if (total < 20) {
+var all = known.concat(fresh);
+for (var u2 = 0; u2 < all.length && total < 20; u2++) {
+var pool2 = [];
+QUESTIONS.forEach(function (q, i) { if (q.s === all[u2].u && !q.open) pool2.push(i); });
+pool2.sort(function (x, y) { var ax = attCount[x] || 0, ay = attCount[y] || 0; if (ax !== ay) return ax - ay; return hashPick(seed, x) - hashPick(seed, y); });
+var c2 = 0;
+for (var p2 = 0; p2 < pool2.length && total < 20; p2++) {
+if (used[pool2[p2]]) continue;
+used[pool2[p2]] = 1; out.push(pool2[p2]); total++; c2++;
+}
+if (c2) plan.push({ unit: all[u2].u, label: all[u2].label, rate: all[u2].rate, n: all[u2].n, known: all[u2].known, diffs: [1, 2, 3, 4, 5], count: c2, bucket: "fill" });
+}
+}
+var note = "";
+if (!known.length) note = "记录还少（还没有哪个科目练够 5 次），先按练得最少的科目、1–2 星题出卷；多刷几道后会按你的真实薄弱点出卷。";
+else if (weakList.length) note = "按掌握率最低的 " + weakList.map(function (x) { return x.label + Math.round(x.rate * 100) + "%"; }).join("、") + " 重点出卷。";
+return { set: out, plan: plan, note: note, total: out.length };
+}
+function renderAnalytics() {
+var body = document.getElementById("analyticsBody");
+if (!body) return;
+var data = analyticsLoad();
+var a = computeAnalytics(data.log, Date.now());
+var h = "";
+if (!a.total) {
+h = '<p style="margin:0;color:var(--ink2)">还没有刷题记录。做几道题后，这里会生成你的学情报告：各科掌握率、最弱的 5 个点、最近 7 天趋势和反复错的题。</p>';
+} else {
+h += '<p style="margin:0 0 10px">总共答了 <b>' + a.total + '</b> 次，答对 <b>' + a.right + '</b> 次，总体正确率 <b>' + Math.round(a.rate * 100) + '%</b>。</p>';
+h += '<h4 style="margin:10px 0 6px;font-size:15px">各科掌握率</h4>';
+SUBJ_KEYS.forEach(function (k) {
+var u = null;
+a.units.forEach(function (x) { if (x.u === k) u = x; });
+var label = SUBJECTS[k].name;
+if (!u || !u.known) {
+h += '<div style="margin:0 0 8px"><div style="font-size:14px">' + label + ' · 练得还少（' + (u ? u.n : 0) + ' 次），先多刷几道</div></div>';
+} else {
+var pct = Math.round(u.rate * 100);
+var col = u.rate >= 0.6 ? "var(--good)" : u.rate >= 0.2 ? "var(--amber)" : "var(--bad)";
+h += '<div style="margin:0 0 8px"><div style="font-size:14px">' + label + ' · ' + pct + '%（' + u.n + ' 次）</div><div style="background:var(--card2);border-radius:4px;height:10px"><div style="width:' + pct + '%;background:' + col + ';height:10px;border-radius:4px"></div></div></div>';
+}
+});
+var flUnits = a.units.filter(function (x) { return x.u.indexOf("fl:") === 0; });
+if (flUnits.length) {
+h += '<h4 style="margin:10px 0 6px;font-size:15px">分类招生</h4>';
+flUnits.forEach(function (x) {
+h += '<div style="margin:0 0 6px;font-size:14px">' + x.label + ' · ' + (x.known ? Math.round(x.rate * 100) + '%（' + x.n + ' 次）' : '练得还少（' + x.n + ' 次），先多刷几道') + '</div>';
+});
+}
+h += '<h4 style="margin:10px 0 6px;font-size:15px">最弱的 5 个点</h4>';
+if (!a.weakest5.length) h += '<p style="margin:0;color:var(--ink2);font-size:14px">还没有哪个点练够 5 次，先多刷几道再看。</p>';
+else {
+h += '<ol style="margin:0;padding-left:20px;font-size:14px">';
+a.weakest5.forEach(function (x) { h += '<li>' + x.label + ' · 掌握率 ' + Math.round(x.rate * 100) + '%（' + x.n + ' 次）</li>'; });
+h += '</ol>';
+}
+h += '<h4 style="margin:10px 0 6px;font-size:15px">按难度</h4><p style="margin:0;font-size:14px">';
+var starParts = [];
+for (var d = 1; d <= 5; d++) {
+var s = a.byStar[d];
+starParts.push(new Array(d + 1).join("★") + " " + (s && s.n >= ANALYTICS_MIN_N ? Math.round(s.c / s.n * 100) + "%（" + s.n + " 次）" : "练得还少" + (s ? "（" + s.n + " 次）" : "")));
+}
+h += starParts.join(" · ") + '</p>';
+h += '<h4 style="margin:10px 0 6px;font-size:15px">最近 7 天</h4><p style="margin:0;font-size:14px">';
+h += a.days.map(function (x) { return x.label + " " + (x.n ? x.c + "/" + x.n + "（" + Math.round(x.rate * 100) + "%）" : "未练"); }).join(" · ") + '</p>';
+h += '<h4 style="margin:10px 0 6px;font-size:15px">反复错的题（错 2 次以上）</h4>';
+if (!a.repeatWrong.length) h += '<p style="margin:0;color:var(--ink2);font-size:14px">还没有反复错的题。</p>';
+else {
+h += '<ol style="margin:0;padding-left:20px;font-size:14px">';
+a.repeatWrong.slice(0, 5).forEach(function (x) {
+var q = x.k === "fl" ? FL_QUESTIONS[x.i] : QUESTIONS[x.i];
+var nm = x.k === "fl" ? unitLabel("fl:" + q.g + ":" + q.cat) : SUBJECTS[q.s].name;
+h += '<li>' + nm + ' · 第 ' + (x.i + 1) + ' 题 · 错 ' + x.wrong + ' 次（共做 ' + x.total + ' 次）</li>';
+});
+h += '</ol><p style="margin:6px 0 0"><button class="btn ghost" style="min-height:38px" onclick="document.getElementById(&quot;wrongBook&quot;).scrollIntoView({behavior:&quot;smooth&quot;})">去错题本重做 →</button></p>';
+}
+h += '<p style="margin:10px 0 0;color:var(--ink2);font-size:13px">掌握率只按你真实的答题记录算；样本少于 5 次的只提示“练得还少”，不给虚假数字。记录存在本机浏览器里，换设备不带走。分类招生题在「分类招生」页刷，薄弱专练卷目前只出七科题。</p>';
+}
+body.innerHTML = h;
+updateWeakUI();
+}
+function updateWeakUI() {
+var btn = document.getElementById("weakExamBtn");
+var msg = document.getElementById("weakExamMsg");
+var head = document.getElementById("weakPaperHead");
+if (btn) {
+var data = analyticsLoad();
+var hasAny = data.log.length > 0;
+btn.disabled = !hasAny;
+if (msg && practiceMode !== "exam") msg.textContent = hasAny ? "按你的学情报告出 20 道薄弱专练卷（最弱 60% · 中等 25% · 未练过 15%）。" : "先刷几道题，有了记录才能按薄弱点出卷。";
+}
+if (head) {
+if (practiceMode === "exam" && WEAK_EXAM_SET) {
+head.classList.remove("hidden");
+var h = '<p style="margin:0 0 8px;font-weight:700">薄弱专练 · 共 ' + WEAK_EXAM_SET.length + ' 道</p>';
+if (WEAK_PLAN) {
+h += '<p style="margin:0 0 8px;font-size:14px;color:var(--ink2)">' + WEAK_PLAN.plan.map(function (p) { return p.label + " " + p.count + " 道（" + p.diffs.map(function (d) { return new Array(d + 1).join("★"); }).join("/") + "）"; }).join(" · ") + '</p>';
+if (WEAK_PLAN.note) h += '<p style="margin:0 0 8px;font-size:14px">' + WEAK_PLAN.note + '</p>';
+var needStudy = WEAK_PLAN.plan.filter(function (p) { return p.known && p.rate < 0.2 && p.unit.indexOf("fl:") !== 0; });
+if (needStudy.length) {
+h += '<p style="margin:0 0 8px;font-size:14px"><b>先学后练：</b>以下科目掌握率低于 20%，建议先看知识点卡片和名师讲解，再做题：</p><p style="margin:0 0 8px">';
+needStudy.forEach(function (p) {
+h += '<button class="btn ghost" style="min-height:38px;margin:0 6px 6px 0" onclick="goWeakKp(&quot;' + p.unit + '&quot;)">先学' + p.label + '知识点</button>';
+});
+h += '<button class="btn ghost" style="min-height:38px;margin:0 6px 6px 0" onclick="showTab(&quot;mingshi&quot;)">看名师讲解</button></p>';
+}
+}
+h += '<p style="margin:0"><button class="btn" style="min-height:40px;margin-right:8px" onclick="retestWeak()">再测一次</button><button class="btn ghost" style="min-height:40px" onclick="exitWeak()">退出专练</button></p>';
+head.innerHTML = h;
+} else {
+head.classList.add("hidden");
+head.innerHTML = "";
+}
+}
+}
+function goWeakKp(subj) {
+setReviewSubj(subj);
+showTab("review");
+setTimeout(function () { jumpKp(0); }, 80);
+}
+function startWeakExam() {
+var data = analyticsLoad();
+if (!data.log.length) return;
+WEAK_ROUND++;
+var plan = buildWeakExamSet(data.log, (Date.now() % 100000) + WEAK_ROUND * 7919);
+if (!plan.set.length) return;
+WEAK_EXAM_SET = plan.set;
+WEAK_PLAN = plan;
+DIFF_EXAM_SET = null;
+setMode("exam", true);
+var msg = document.getElementById("weakExamMsg");
+if (msg) msg.textContent = "已出薄弱专练卷：共 " + plan.set.length + " 道，30 分钟倒计时。";
+}
+function retestWeak() { startWeakExam(); }
+function exitWeak() {
+WEAK_EXAM_SET = null;
+WEAK_PLAN = null;
+setMode("free");
+}
+document.getElementById("weakExamBtn").addEventListener("click", startWeakExam);
+renderAnalytics();
+updateWeakUI();
+/* ================= v28 学情分析 + 薄弱点定向组卷（end） ================= */
+
 /* ---- Wrong book ---- */
 var wrongTabs = document.getElementById("wrongTabs");
 var wBtns = {};
@@ -4894,7 +5252,7 @@ function setMode(m, keepDiff) {
   modeBtns.forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.mode === m ? "true" : "false"); });
   document.getElementById("examBar").classList.toggle("hidden", m !== "exam");
   document.getElementById("dailyBar").classList.toggle("hidden", m !== "daily");
-  if (m === "exam") { if (!keepDiff) DIFF_EXAM_SET = null; startExam(); } else { DIFF_EXAM_SET = null; stopExam(); }
+  if (m === "exam") { if (!keepDiff) { DIFF_EXAM_SET = null; WEAK_EXAM_SET = null; WEAK_PLAN = null; } startExam(); updateWeakUI(); } else { DIFF_EXAM_SET = null; WEAK_EXAM_SET = null; WEAK_PLAN = null; stopExam(); updateWeakUI(); }
   renderQuestions();
 }
 function fmtClock(sec) {
@@ -4903,7 +5261,7 @@ function fmtClock(sec) {
 }
 function startExam() {
   examActive = true; examSubmitted = false; examSel = {}; examLeft = 30 * 60;
-  document.getElementById("examCountWrap").innerHTML = "共 <b id=\"examCount\">" + curExamSet().length + "</b> 题" + (DIFF_EXAM_SET ? "（按难度组卷）" : "（七科各 2 题）");
+  document.getElementById("examCountWrap").innerHTML = "共 <b id=\"examCount\">" + curExamSet().length + "</b> 题" + (WEAK_EXAM_SET ? "（薄弱专练）" : DIFF_EXAM_SET ? "（按难度组卷）" : "（七科各 2 题）");
   document.getElementById("examResult").textContent = "";
   document.getElementById("examClock").textContent = fmtClock(examLeft);
   if (examTimer) clearInterval(examTimer);
@@ -4928,6 +5286,7 @@ function submitExam() {
     var sel = examSel[i];
     var ok = sel !== undefined && judgeOf(q, sel);
     answered[i] = ok;
+    if (sel !== undefined) recordAttempt("q", i, ok);
     picked[i] = q.multi ? (sel || []).slice() : (sel === undefined ? null : sel);
     if (ok) { right++; var wi = wrongIdx.indexOf(i); if (wi > -1) wrongIdx.splice(wi, 1); }
     else if (wrongIdx.indexOf(i) === -1) wrongIdx.push(i);
@@ -5723,7 +6082,7 @@ document.getElementById("searchBtn").addEventListener("click", doSearch);
 document.getElementById("searchInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") doSearch(); });
 
 
-/* ================= 分类招生刷题（121 道模拟练习，可作答） ================= */
+/* ================= 分类招生刷题（130 道模拟练习，可作答） ================= */
 var FL_QUESTIONS = [
 { g: "wh", cat: "语文", q: "下列词语中加点字的读音完全正确的一项是：", o: ["蹉跎(cuō tuó) 檀香(tán xiāng) 不绝如缕(jué) 目不暇接(xiá)", "栉比(zì bǐ) 龟裂(jūn liè) 不胫而走(jìng) 不遑启处(xiǎng)", "掀揭(xiān jiē) 缄默(jiǎn mò) 望尘莫及(mò) 一览无余(yú)", "熏陶(xūn táo) 跨越(kuà yuè) 泾渭分明(jīng) 废寝忘食(qǐn)"], a: 3, d: 2, e: "A项\"缕\"应读lǚ，不读jué；B项\"栉\"应读zhì，不读zì，\"遑\"应读huáng，不读xiǎng；C项\"缄\"应读jiān，不读jiǎn；D项四个词语读音均正确。" },
 { g: "wh", cat: "语文", q: "下列四组词语中，没有错别字的一组是：", o: ["琳琅满目 淹人耳目 风驰电掣 不可救药", "目不转睛 全神贯注 聚精会神 平声敛气", "耳濡目染 潜移默化 寻寻善诱 不耻下问", "博采众长 取长补短 兼收并蓄 融会贯通"], a: 3, d: 1, e: "A项\"淹人耳目\"应为\"掩人耳目\"；B项\"平声敛气\"应为\"屏声敛气\"；C项\"寻寻善诱\"应为\"循循善诱\"；D项四个成语书写均规范正确。" },
@@ -5849,7 +6208,19 @@ var FL_QUESTIONS = [
 /* ---- 2026-11-27 每日更新 3 道（模拟练习，文化素质 2、职业适应性 1） ---- */
 { g: "wh", cat: "逻辑推理", q: "某公司招聘员工，要求：“只有具备计算机二级证书且英语达到六级水平的人，才能参加面试。”如果上述断定为真，以下哪项必然为真？", o: ["小王没有参加面试，说明他一定不具备计算机二级证书。", "小张具备计算机二级证书且英语达到了六级水平，他一定能参加面试。", "小李英语没有达到六级水平，但他参加了面试。", "小刘参加了面试，说明他一定具备计算机二级证书。"], a: 3, d: 3, e: "“只有A才能B”中A是B的必要条件，即“参加面试 ⇒ 具备二级且六级”。小刘参加了面试，必然具备计算机二级证书。故选D。" },
 { g: "wh", cat: "常识", q: "下列关于我国二十四节气的说法，正确的是（ ）。", o: ["春分和秋分这两天，太阳直射点都在赤道上", "立夏意味着全国各地进入气象学意义上的夏天", "霜降是指空气中的水蒸气凝华成霜降落到地面", "冬至是北半球一年中白昼最长、黑夜最短的一天"], a: 0, d: 2, e: "春分和秋分时太阳直射赤道，全球昼夜平分，A项正确；立夏不等于气象学入夏，霜是近地面水汽凝华产生而非降落，冬至白昼最短。故选A。" },
-{ g: "zy", cat: "职业适应性", q: "在团队合作完成项目时，如果你的方案与组员发生严重分歧，且双方各有理据，最恰当的处理方式是（ ）。", o: ["坚持己见，拒绝做出任何让步", "搜集客观数据与实践证据，组织组员客观评估各方案优劣", "放弃自己的方案，完全听从组员的意见", "将分歧公开提交给上级，让领导直接指定采用谁的方案"], a: 1, d: 1, e: "面对团队内部方案分歧，应基于客观证据与数据进行理性讨论与评估，兼顾团队协作与决策质量。故选B。" }
+{ g: "zy", cat: "职业适应性", q: "在团队合作完成项目时，如果你的方案与组员发生严重分歧，且双方各有理据，最恰当的处理方式是（ ）。", o: ["坚持己见，拒绝做出任何让步", "搜集客观数据与实践证据，组织组员客观评估各方案优劣", "放弃自己的方案，完全听从组员的意见", "将分歧公开提交给上级，让领导直接指定采用谁的方案"], a: 1, d: 1, e: "面对团队内部方案分歧，应基于客观证据与数据进行理性讨论与评估，兼顾团队协作与决策质量。故选B。" },
+/* ---- 2026-11-28 每日更新 3 道（模拟练习，文化素质 2、职业适应性 1） ---- */
+{ g: "wh", cat: "数学", q: "已知集合 A = {1, 2, 3}，B = {3, 4}，则 A ∪ B 等于（ ）。", o: ["{3}", "{1, 2}", "{4}", "{1, 2, 3, 4}"], a: 3, d: 1, e: "并集包含集合 A 与 B 中的全部元素且不重复，故为 {1, 2, 3, 4}。" },
+{ g: "wh", cat: "英语", q: "She is looking forward to _______ her old friends at the party.", o: ["meet", "meeting", "met", "meets"], a: 1, d: 1, e: "look forward to 中的 to 是介词，后面需接动名词形式 meeting。" },
+{ g: "zy", cat: "生活常识", q: "发生电器火灾时，首先应该采取的正确措施是（ ）。", o: ["切断电源", "用水灭火", "盖上湿棉被", "打开窗户通气"], a: 0, d: 1, e: "电器着火首要操作是切断电源，防止触电及二次伤害。" },
+/* ---- 2026-11-29 每日更新 3 道（模拟练习，文化素质 2、职业适应性 1） ---- */
+{ g: "wh", cat: "语文", q: "下列句子中成语使用恰当的一项是（ ）。", o: ["他的文章写得极好，使我们家蓬荜生辉。", "面对突如其来的困难，他表现得沉着冷静。", "他在比赛中夺冠，真是名副其实的败军之将。", "遇到不懂的问题，我们要胸有成竹地向老师请教。"], a: 1, d: 1, e: "B项使用恰当。A项“蓬荜生辉”为客套谦辞；C项“败军之将”指打败仗的将领；D项“胸有成竹”指事前已有成熟谋划，与“请教”语境矛盾。故选 B。" },
+{ g: "wh", cat: "逻辑推理", q: "某公司规定：“只有通过专业考试且面试合格的人，才能被正式录用。”已知张明已被正式录用，由此可以必然推出的结论是（ ）。", o: ["张明面试不合格", "张明没有通过专业考试", "张明只通过了专业考试", "张明通过了专业考试且面试合格"], a: 3, d: 1, e: "“只有……才……”为必要条件假言命题，肯定后件必然肯定前件。已知被录用，故可推知其通过了专业考试且面试合格。故选 D。" },
+{ g: "zy", cat: "职业认知", q: "在团队工作中，当个人意见与团队最终决议不一致时，具备良好职业素养的做法是（ ）。", o: ["服从团队决策并积极配合执行", "拒绝执行并坚持按个人方案操作", "表面接受但实际拖延敷衍", "向客户抱怨团队决策不妥"], a: 0, d: 1, e: "职业素养要求具备团队大局意识与执行力，团队决议形成后应当服从并积极配合执行。故选 A。" },
+/* ---- 2026-11-30 每日更新 3 道（模拟练习，文化素质 2、职业适应性 1） ---- */
+{ g: "wh", cat: "历史常识", q: "推行“郡县制”、统一度量衡和文字的中国历史朝代是（ ）。", o: ["秦朝", "汉朝", "唐朝", "明朝"], a: 0, d: 1, e: "秦始皇建立秦朝后，在全国范围内推行郡县制，并统一度量衡和文字。" },
+{ g: "wh", cat: "地理常识", q: "我国地势西高东低，呈三级阶梯状分布。其中第一级阶梯上的主要地形区是（ ）。", o: ["东北平原", "青藏高原", "华北平原", "四川盆地"], a: 1, d: 1, e: "青藏高原平均海拔在 4000 米以上，位于我国地势的第一级阶梯。" },
+{ g: "zy", cat: "职业道德", q: "从业人员在职业活动中尊重客观事实，不弄虚作假、不欺骗包庇，体现的职业道德规范是（ ）。", o: ["爱岗敬业", "办事公道", "诚实守信", "奉献社会"], a: 2, d: 1, e: "诚实守信要求从业人员忠诚老实、实事求是、重信守诺、不弄虚作假。" }
 ];
 var flState = {}; // idx -> { sel, correct }
 function buildFlCard(q, i) {
@@ -5872,6 +6243,7 @@ function buildFlCard(q, i) {
     ob.addEventListener("click", function () {
       if (flState[i] !== undefined) return;
       flState[i] = { sel: oi, correct: oi === q.a };
+      recordAttempt("fl", i, oi === q.a);
       updateFlStats();
       var parent = card.parentNode;
       if (parent) parent.replaceChild(buildFlCard(q, i), card);
@@ -7499,7 +7871,7 @@ function renderReviewExtra(k) {
       + '<div class="formula" id="jkPrompt">正在出题…</div>'
       + '<div class="opts" id="jkOpts"></div>'
       + '<p id="jkFeedback" style="margin:10px 0 0;font-size:15px"></p>'
-      + '<p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="jkNext" style="min-height:42px">换一个</button><button class="btn" id="jpnPracticeGo" style="min-height:42px">去刷日语模拟题（106 道）→</button></p>'
+      + '<p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="jkNext" style="min-height:42px">换一个</button><button class="btn" id="jpnPracticeGo" style="min-height:42px">去刷日语模拟题（115 道）→</button></p>'
       + '</div>'
       + '<div class="card" style="margin-top:14px" id="jpnWpCard">'
       + '<h3 style="margin:0 0 6px;font-size:17px">单词练习 · 看日文选中文</h3>'
