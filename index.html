@@ -3532,8 +3532,8 @@ var QUESTIONS = [
 { s: "chin", mock: true, q: "下列文学常识表述不正确的一项是（ ）", o: ["《诗经》是我国最早的一部诗歌总集，收录了从西周初年到春秋中叶的诗歌 305 篇。", "李白字太白，号青莲居士，被称为「诗仙」，其诗风格豪放飘逸。", "《史记》是司马迁撰写的纪传体通史，被鲁迅誉为「史家之绝唱，无韵之离骚」。", "词又称长短句，苏轼是婉约派的代表人物，辛弃疾与他并称「苏辛」。"], a: 3, d: 2, e: "苏轼是豪放派的代表人物（与辛弃疾并称「苏辛」），婉约派的代表有柳永、李清照等，D 项表述错误。" },
 /* ---- 英语 模拟练习 ---- */
 { s: "eng", mock: true, q: "【阅读短文 1/3】Last spring, our school started a small vegetable garden behind the library. At first, few students joined. Tom, who had never grown anything, planted tomatoes and watered them every morning. By June, the garden was full of green vegetables, and more and more students came to help. “I learned that growing food takes patience,” Tom said with a smile. —— Where is the school garden?", o: ["In front of the library", "Behind the library", "Next to the playground", "On the roof of the library"], a: 1, d: 1, e: "细节题回原文定位：第一句 started a small vegetable garden behind the library 直接给出地点。", m: "阅读理解四题型模型：细节题回原文定位。" },
-{ s: "eng", mock: true, q: "【阅读短文 2/3】（短文见前一题）What did Tom plant in the garden?", o: ["Potatoes", "Flowers", "Tomatoes", "Trees"], a: 2, d: 1, e: "原文 planted tomatoes and watered them every morning，Tom 种的是西红柿。" },
-{ s: "eng", mock: true, hard: true, q: "【阅读短文 3/3】（短文见前两题）What is the best title for the passage?", o: ["How to Water Plants", "A Garden That Brought Us Together", "Tom's Favourite Vegetable", "The History of Our Library"], a: 1, d: 2, e: "短文讲学校菜园从无人问津到越来越多学生参与，Tom 的感悟落在耐心与参与上，主旨是菜园把大家凝聚在一起，B 最贴切；A、C 只抓住细节，D 与内容无关。", m: "阅读理解四题型模型：主旨题看首尾与全文走向，不选只提细节的选项。" },
+{ s: "eng", mock: true, q: "【阅读短文 2/3】Last spring, our school started a small vegetable garden behind the library. At first, few students joined. Tom, who had never grown anything, planted tomatoes and watered them every morning. By June, the garden was full of green vegetables, and more and more students came to help. “I learned that growing food takes patience,” Tom said with a smile. —— What did Tom plant in the garden?", o: ["Potatoes", "Flowers", "Tomatoes", "Trees"], a: 2, d: 1, e: "原文 planted tomatoes and watered them every morning，Tom 种的是西红柿。" },
+{ s: "eng", mock: true, hard: true, q: "【阅读短文 3/3】Last spring, our school started a small vegetable garden behind the library. At first, few students joined. Tom, who had never grown anything, planted tomatoes and watered them every morning. By June, the garden was full of green vegetables, and more and more students came to help. “I learned that growing food takes patience,” Tom said with a smile. —— What is the best title for the passage?", o: ["How to Water Plants", "A Garden That Brought Us Together", "Tom's Favourite Vegetable", "The History of Our Library"], a: 1, d: 2, e: "短文讲学校菜园从无人问津到越来越多学生参与，Tom 的感悟落在耐心与参与上，主旨是菜园把大家凝聚在一起，B 最贴切；A、C 只抓住细节，D 与内容无关。", m: "阅读理解四题型模型：主旨题看首尾与全文走向，不选只提细节的选项。" },
 { s: "eng", mock: true, q: "The report ______ by the students yesterday, so the teacher could read it this morning.", o: ["finishes", "was finished", "has finished", "will finish"], a: 1, d: 1, e: "主语 the report 与 finish 是被动关系，且时间状语是 yesterday，用一般过去时的被动语态 was finished。" },
 { s: "eng", mock: true, q: "If it ______ tomorrow, we will stay at home and review our lessons.", o: ["rains", "will rain", "rained", "would rain"], a: 0, d: 1, e: "主将从现：主句用一般将来时（will stay），if 条件句用一般现在时表将来，故选 rains。" },
 { s: "eng", mock: true, q: "This is the most interesting book ______ I have ever read.", o: ["which", "who", "that", "what"], a: 2, d: 1, e: "先行词 book 被最高级 most interesting 修饰，定语从句关系词用 that。" },
@@ -6843,6 +6843,52 @@ var WEEK_PLAN = [
   { s: "通用", t: "错题本清零：重做全部错题" }
 ];
 var weekDone = {};
+/* ---- 任务条目点击直达：按科目 + 文本解析出去向，不用自己找 ---- */
+var TASK_SUBJ_MAP = { "数学": "math", "物理": "phys", "化学": "chem", "生物": "bio", "语文": "chin", "英语": "eng", "日语": "jpn" };
+function taskGo(subjName, text) {
+  text = text || "";
+  var subj = TASK_SUBJ_MAP[subjName] || null;
+  if (!subj) Object.keys(TASK_SUBJ_MAP).forEach(function (n) { if (!subj && text.indexOf(n) > -1) subj = TASK_SUBJ_MAP[n]; });
+  if (text.indexOf("错题") > -1) {
+    showTab("diag");
+    setTimeout(function () { var el = document.getElementById("wizWrongBody"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 150);
+    return;
+  }
+  if (/网课|名师|视频|看课/.test(text)) { showTab("mingshi"); return; }
+  if (/单词|词汇|高频词|背词/.test(text)) { showTab(subj === "jpn" ? "japanese" : "vocab"); return; }
+  if (text.indexOf("模板") > -1) { showTab("templates"); return; }
+  if (/整卷|模拟|套卷/.test(text)) { showTab("papers"); return; }
+  if (subj) {
+    var cands = {};
+    (TOPICS[subj] || []).forEach(function (t) { cands[t] = 1; });
+    (KNOWLEDGE[subj] || []).forEach(function (c) { cands[c.t] = 1; });
+    Object.keys(DIAG_KW).forEach(function (k) { cands[k] = 1; });
+    var hit = null, hitTerm = null;
+    Object.keys(cands).forEach(function (c) {
+      if (hit || c.length < 2) return;
+      var vars = [c];
+      c.split(/[与和·（）()、\/—-]/).forEach(function (p) { if (p.length >= 2) vars.push(p); });
+      vars.slice().forEach(function (p) { var s = p.replace(/(阅读|综合|专题)$/, ""); if (s.length >= 2 && s !== p) vars.push(s); });
+      (DIAG_KW[c] || []).forEach(function (w) { if (w.length >= 2) vars.push(w); });
+      for (var i = 0; i < vars.length; i++) { if (text.indexOf(vars[i]) > -1) { hit = c; hitTerm = vars[i]; return; } }
+    });
+    if (hit) {
+      var tries = [hit, hitTerm].concat(DIAG_KW[hit] || []);
+      for (var ti = 0; ti < tries.length; ti++) {
+        if (tries[ti] && wizMatchIdx(subj, tries[ti]).length) { wizStartKp(subj, tries[ti]); return; }
+      }
+      wizGoKp(subj, hit);
+      return;
+    }
+    setMode("free");
+    practiceFilter = subj;
+    Object.keys(pBtns).forEach(function (x) { pBtns[x].setAttribute("aria-pressed", x === subj ? "true" : "false"); });
+    renderQuestions();
+    showTab("practice");
+    return;
+  }
+  showTab("practice");
+}
 function renderWeek() {
   var box = document.getElementById("weekPlan");
   box.innerHTML = "";
@@ -6851,6 +6897,13 @@ function renderWeek() {
     row.className = "task-item";
     var done = !!weekDone[idx];
     row.innerHTML = '<div class="txt' + (done ? " done" : "") + '"><span class="tag">' + it.s + "</span> " + it.t + "</div>";
+    var txtEl = row.querySelector(".txt");
+    if (txtEl) { txtEl.style.cursor = "pointer"; txtEl.title = "点击直达"; txtEl.addEventListener("click", function () { taskGo(it.s, it.t); }); }
+    var goBtn = document.createElement("button");
+    goBtn.className = "task-act";
+    goBtn.textContent = "去做 →";
+    goBtn.addEventListener("click", function () { taskGo(it.s, it.t); });
+    row.appendChild(goBtn);
     var btn = document.createElement("button");
     btn.className = "task-act" + (done ? " done-btn" : "");
     btn.textContent = done ? "✓ 已完成" : "打勾完成";
@@ -6890,6 +6943,13 @@ function renderTasks() {
     var row = document.createElement("div");
     row.className = "task-item";
     row.innerHTML = '<div class="txt' + (tk.done ? " done" : "") + '"><span class="tag">' + tk.s + "</span> " + tk.t + "</div>";
+    var txtEl = row.querySelector(".txt");
+    if (txtEl) { txtEl.style.cursor = "pointer"; txtEl.title = "点击直达"; txtEl.addEventListener("click", function () { taskGo(tk.s, tk.t); }); }
+    var goBtn = document.createElement("button");
+    goBtn.className = "task-act";
+    goBtn.textContent = "去做 →";
+    goBtn.addEventListener("click", function () { taskGo(tk.s, tk.t); });
+    row.appendChild(goBtn);
     var doneBtn = document.createElement("button");
     doneBtn.className = "task-act" + (tk.done ? " done-btn" : "");
     doneBtn.textContent = tk.done ? "✓ 已完成" : "打勾";
@@ -9651,7 +9711,7 @@ function wizGenDayTasks(ds, adj) {
   if (!engPick) engPick = wizPickKp(agg, "eng", ds, 3);
   var bioKp = wizPickKp(agg, "bio", ds, 3);
   var engNote = engPick && engPick.kp === "完形填空" ? "先通读全文再逐空，不许边看边选" : engPick && engPick.kp === "语法填空" ? "先判时态和词性再下笔" : "按错因练";
-  tasks.push({ id: ds + "-s4", slot: "21:45", subj: "eng", kp: engPick ? engPick.kp : "", act: "drill", title: "英语 · " + (engPick ? engPick.kp : "完形 / 语法") + " ＋ 生物 · " + (bioKp ? bioKp.kp : "最弱知识点"), detail: "英语 25 分钟：「" + (engPick ? engPick.kp : "") + "」专项 " + units * 3 + " 道（" + engNote + "；听力阅读是相对强项，不在这段加量）；生物 20 分钟：「" + (bioKp ? bioKp.kp : "") + "」微单元 ×2（概念卡 + 变式 6 道，术语默写收尾）。22:30 收工，剩下的不补，明天顺延处理。", mins: 45, diff: "★" + wizStartDiff(engPick ? engPick.rate : null, adj), pts: Math.max(1, Math.round((wizTaskPts("eng") + wizTaskPts("bio")) / 2)), done: false });
+  tasks.push({ id: ds + "-s4", slot: "21:45", subj: "eng", kp: engPick ? engPick.kp : "", subj2: "bio", kp2: bioKp ? bioKp.kp : "", act: "drill", title: "英语 · " + (engPick ? engPick.kp : "完形 / 语法") + " ＋ 生物 · " + (bioKp ? bioKp.kp : "最弱知识点"), detail: "英语 25 分钟：「" + (engPick ? engPick.kp : "") + "」专项 " + units * 3 + " 道（" + engNote + "；听力阅读是相对强项，不在这段加量）；生物 20 分钟：「" + (bioKp ? bioKp.kp : "") + "」微单元 ×2（概念卡 + 变式 6 道，术语默写收尾）。22:30 收工，剩下的不补，明天顺延处理。", mins: 45, diff: "★" + wizStartDiff(engPick ? engPick.rate : null, adj), pts: Math.max(1, Math.round((wizTaskPts("eng") + wizTaskPts("bio")) / 2)), done: false });
   return tasks;
 }
 function wizEnsureToday(store, ds, noCarry) {
@@ -9692,10 +9752,17 @@ function wizRenderDaily() {
   if (pct === 100) h += '<p style="margin:0 0 6px;font-size:14.5px;color:var(--good)"><b>今日全清，已打卡。</b>22:30 收工，别再加量；明天打开自动生成新一天。</p>';
   if (day.fallback) h += '<p style="margin:0 0 6px;font-size:14px;color:var(--amber)">今天是 15 分钟兜底模式：保住不断链就算赢，不补量。</p>';
   day.tasks.forEach(function (t) {
-    h += '<div class="wiz-task"><div class="slot">' + t.slot + '</div><div class="bd"><div class="txt' + (t.done ? " done" : "") + '" style="font-size:15.5px"><b>' + diagEsc(t.title) + '</b>' + (t.carry ? ' <span class="tag" style="background:var(--amber-bg);color:var(--amber)">昨日顺延</span>' : "") + '</div>'
+    var navBtns = '<button class="btn ghost" style="min-height:38px" onclick="wizTaskGo(\'' + t.id + '\')">' + (t.act === "review" ? "去清错题队列 →" : "去练这个点 →") + '</button>';
+    if (t.act !== "review" && t.kp) {
+      navBtns += ' <button class="btn ghost" style="min-height:38px" onclick="wizGoKp(\'' + t.subj + "','" + diagEsc(t.kp) + '\')">知识点卡 →</button>';
+      var tv = wizVideoFor(t.subj, t.kp);
+      if (tv) navBtns += ' <a class="btn ghost" style="min-height:38px;display:inline-flex;align-items:center;text-decoration:none" href="' + tv.url + '" target="_blank" rel="noopener">网课：' + diagEsc(tv.teacher) + ' →</a>';
+    }
+    if (t.kp2) navBtns += ' <button class="btn ghost" style="min-height:38px" onclick="wizStartKp(\'' + (t.subj2 || "bio") + "','" + diagEsc(t.kp2) + '\')">去练生物 · ' + diagEsc(t.kp2) + ' →</button>';
+    h += '<div class="wiz-task"><div class="slot">' + t.slot + '</div><div class="bd"><div class="txt' + (t.done ? " done" : "") + '" style="font-size:15.5px;cursor:pointer" title="点标题直接去练" onclick="wizTaskGo(\'' + t.id + '\')"><b>' + diagEsc(t.title) + '</b>' + (t.carry ? ' <span class="tag" style="background:var(--amber-bg);color:var(--amber)">昨日顺延</span>' : "") + '</div>'
       + '<div style="font-size:14px;color:var(--ink2)">' + diagEsc(t.detail) + '</div>'
       + '<div style="font-size:13px;color:var(--ink2)">预计 ' + t.mins + " 分钟 · 难度 " + diagEsc(t.diff) + " · 做完锁定 ≈" + t.pts + ' 分</div>'
-      + '<p style="margin:6px 0 0"><button class="btn ghost" style="min-height:38px" onclick="wizTaskGo(\'' + t.id + '\')">' + (t.act === "review" ? "去清错题队列 →" : "去练这个点 →") + '</button></p></div>'
+      + '<p style="margin:6px 0 0;display:flex;gap:8px;flex-wrap:wrap">' + navBtns + '</p></div>'
       + '<button class="wiz-check" aria-pressed="' + t.done + '" onclick="wizToggleTask(\'' + t.id + '\')" aria-label="标记完成">' + (t.done ? "✓" : "") + '</button></div>';
   });
   box.innerHTML = h;
